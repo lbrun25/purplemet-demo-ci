@@ -1,0 +1,18 @@
+name: Security Analysis
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  purplemet:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: purplemet/purplemet-action@v1
+        with:
+          api-token: ${{ secrets.PURPLEMET_API_TOKEN }}
+          base-url: 'https://api.dev.purplemet.com'
+          basic-user: ${{ secrets.PPM_CLOUD_UI_BASIC_USER }}
+          basic-pass: ${{ secrets.PPM_CLOUD_UI_BASIC_PASS }}
+          target-url: 'https://purplemet.com'
+          fail-severity: 'high'
